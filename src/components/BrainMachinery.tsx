@@ -1,0 +1,83 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import { Zap } from 'lucide-react';
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15, delayChildren: 0.1 }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+};
+
+export function BrainMachinery() {
+  return (
+    <section id="machinery" className="min-h-screen py-24 relative z-10 bg-transparent flex items-center">
+      <div className="max-w-6xl mx-auto px-6 pl-16">
+        <div className="grid md:grid-cols-2 gap-16 items-center">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+          >
+            <motion.p variants={itemVariants} className="text-blue-400 font-mono text-sm tracking-widest mb-4 uppercase">
+              The Architecture
+            </motion.p>
+            <motion.h2 variants={itemVariants} className="font-display text-5xl md:text-6xl italic leading-tight theatrical-shadow mb-6">The <span className="text-blue-400">Physicalist</span> View</motion.h2>
+            <motion.p variants={itemVariants} className="text-xl text-gray-400 font-light mb-8 leading-relaxed">
+              For centuries, the prevailing understanding of human existence was defined by Cartesian Dualism—the idea that humans possessed an immaterial soul separate from the physical body. Modern science has shifted toward a unified, physicalist view, captured by Francis Crick in his "Astonishing Hypothesis."
+            </motion.p>
+            <motion.blockquote variants={itemVariants} className="border-l-2 border-amber-500/50 pl-6 my-8 italic text-lg text-gray-300">
+              "The Astonishing Hypothesis is that you, your joys and your sorrows, your memories and your ambitions, your sense of personal identity and free will are in fact no more than the behavior of a vast assembly of nerve cells and their associated molecules."
+            </motion.blockquote>
+          </motion.div>
+          
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            className="space-y-6"
+          >
+            <ConceptCard 
+              title="The Neuron" 
+              desc='The fundamental unit of thought. Dendrites receive signals, the soma arithmetically combines them, and the axon transmits them via an "all-or-nothing" electrical firing mechanism.'
+              icon={<Zap className="text-blue-400" />}
+            />
+            <ConceptCard 
+              title="The Synapse" 
+              desc="Neurons do not actually touch. They are separated by a tiny, infinitesimal chasm roughly one ten-thousandth of a millimeter wide, bridged by neurotransmitters delivering excitatory or inhibitory instructions."
+              icon={<div className="w-6 h-6 rounded-full border-2 border-amber-500 border-dashed neural-glow" />}
+            />
+            <ConceptCard 
+              title="Agonists & Antagonists" 
+              desc="Chemical keys. Drugs like Prozac or L-DOPA act as agonists, boosting signals. Alcohol is a depressant, yet it makes people act uninhibited by first inhibiting the social brakes of the frontal lobes."
+              icon={<div className="w-6 h-6 bg-blue-500/20 rounded border border-blue-500" />}
+            />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ConceptCard({ title, desc, icon }: { title: string, desc: string, icon: React.ReactNode }) {
+  return (
+    <motion.div 
+      variants={itemVariants}
+      className="p-8 rounded-3xl glass hover:bg-white/5 transition-all cursor-default"
+    >
+      <div className="flex items-center gap-4 mb-4">
+        {icon}
+        <h3 className="text-2xl italic font-display">{title}</h3>
+      </div>
+      <p className="text-gray-400 leading-relaxed text-sm md:text-base">{desc}</p>
+    </motion.div>
+  );
+}
