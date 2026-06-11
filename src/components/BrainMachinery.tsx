@@ -1,6 +1,7 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Zap } from 'lucide-react';
+import { SocraticPrimer } from './SocraticPrimer';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -16,16 +17,30 @@ const itemVariants = {
 };
 
 export function BrainMachinery() {
+  const [showTechnical, setShowTechnical] = useState(false);
+
   return (
-    <section id="machinery" className="min-h-screen py-24 relative z-10 bg-transparent flex items-center">
-      <div className="max-w-6xl mx-auto px-6 pl-16">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-          >
+    <section id="machinery" className="min-h-screen py-24 relative z-10 bg-transparent flex flex-col justify-center">
+      <div className="max-w-6xl mx-auto px-6 w-full">
+        <SocraticPrimer 
+          question="Imagine you accidentally touch a hot stove. Where exactly do you feel the pain? Is it in your hand... or in your head?"
+          intuition="Intuitively, it feels like the pain is in your hand. But if you were given an anesthetic block that cuts off the nerve signals to your brain, your hand would still be burning, yet you would feel absolutely nothing. The entire experience of pain, along with color, sound, and thought, is constructed entirely in the dark, silent theater of your skull."
+          onComplete={() => setShowTechnical(true)}
+        />
+        
+        <AnimatePresence>
+          {showTechnical && (
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              className="grid md:grid-cols-2 gap-16 items-center"
+            >
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+              >
             <motion.p variants={itemVariants} className="text-blue-400 font-mono text-sm tracking-widest mb-4 uppercase">
               The Architecture
             </motion.p>
@@ -61,7 +76,9 @@ export function BrainMachinery() {
               icon={<div className="w-6 h-6 bg-blue-500/20 rounded border border-blue-500" />}
             />
           </motion.div>
-        </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

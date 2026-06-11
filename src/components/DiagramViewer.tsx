@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Share2, Layers, Info } from 'lucide-react';
 
-function DiagramDetail({ title, desc, textColor, borderColor }: { title: string, desc: string, textColor: string, borderColor: string }) {
+function DiagramDetail({ title, desc, textColor, borderColor }: { key?: React.Key, title: string, desc: string, textColor: string, borderColor: string }) {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 10 }}
@@ -19,37 +19,19 @@ function DiagramDetail({ title, desc, textColor, borderColor }: { title: string,
   );
 }
 
-function NeuronDiagram() {
+type DiagramNode = {
+  title: string;
+  desc: string;
+  textColor: string;
+  borderColor: string;
+};
+
+type DiagramContent = Record<string, DiagramNode>;
+
+function NeuronDiagram({ content }: { content: DiagramContent }) {
   const [activeNode, setActiveNode] = useState<string>('dendrite');
 
-  const nodes = {
-    dendrite: {
-      title: "Dendrites (Input)",
-      desc: "Tree-like 'tentacles' extending from the cell body that receive neurotransmitters from neighboring neurons. They act as the primary antennas for electrical signaling.",
-      textColor: "text-blue-400",
-      borderColor: "border-blue-400"
-    },
-    soma: {
-      title: "Soma (Cell Body)",
-      desc: "The central engine. It acts as a calculator, arithmetically combining incoming excitatory (+) and inhibitory (-) signals.",
-      textColor: "text-white",
-      borderColor: "border-white/50"
-    },
-    axon: {
-      title: "Axon (Output)",
-      desc: "A wire-like extension that transmits the all-or-nothing electrical signal. Often coated in myelin sheath for insulation and speed.",
-      textColor: "text-blue-200",
-      borderColor: "border-blue-200"
-    },
-    synapse: {
-      title: "The Synaptic Cleft",
-      desc: "The microscopic gap where electrical signals convert into chemical messages to bridge the void to the next cell. This is where psychopharmacological drugs operate.",
-      textColor: "text-amber-500",
-      borderColor: "border-amber-500"
-    }
-  };
-
-  const activeContent = nodes[activeNode as keyof typeof nodes];
+  const activeContent = content[activeNode];
 
   return (
     <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 h-full items-center">
@@ -96,19 +78,19 @@ function NeuronDiagram() {
                </g>
 
                {/* Hitboxes */}
-               <circle cx="70" cy="200" r="60" fill="transparent" className="cursor-pointer" onMouseEnter={() => setActiveNode('dendrite')} />
-               <circle cx="130" cy="200" r="45" fill="transparent" className="cursor-pointer" onMouseEnter={() => setActiveNode('soma')} />
-               <rect x="180" y="170" width="140" height="60" fill="transparent" className="cursor-pointer" onMouseEnter={() => setActiveNode('axon')} />
-               <circle cx="350" cy="200" r="40" fill="transparent" className="cursor-pointer" onMouseEnter={() => setActiveNode('synapse')} />
+               <circle cx="70" cy="200" r="60" fill="transparent" className="cursor-pointer" onClick={() => setActiveNode('dendrite')} />
+               <circle cx="130" cy="200" r="45" fill="transparent" className="cursor-pointer" onClick={() => setActiveNode('soma')} />
+               <rect x="180" y="170" width="140" height="60" fill="transparent" className="cursor-pointer" onClick={() => setActiveNode('axon')} />
+               <circle cx="350" cy="200" r="40" fill="transparent" className="cursor-pointer" onClick={() => setActiveNode('synapse')} />
              </svg>
 
              {/* Floating Labels */}
-             <div className="absolute top-[20%] left-[10%] text-[10px] font-mono text-blue-300 uppercase tracking-widest bg-black/40 px-2 py-1 rounded pointer-events-none">Dendrites</div>
-             <div className="absolute bottom-[20%] left-[28%] text-[10px] font-mono text-white uppercase tracking-widest bg-black/40 px-2 py-1 rounded pointer-events-none">Soma</div>
-             <div className="absolute top-[20%] right-[30%] text-[10px] font-mono text-white/50 uppercase tracking-widest bg-black/40 px-2 py-1 rounded pointer-events-none">Axon</div>
-             <div className="absolute bottom-[20%] right-[5%] text-[10px] font-mono text-amber-500 uppercase tracking-widest bg-black/40 px-2 py-1 rounded pointer-events-none">Synapse</div>
+             <div className={`absolute top-[20%] left-[10%] text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded pointer-events-none transition-colors ${activeNode === 'dendrite' ? 'bg-blue-500 text-white' : 'text-blue-300 bg-black/40'}`}>Dendrites</div>
+             <div className={`absolute bottom-[20%] left-[28%] text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded pointer-events-none transition-colors ${activeNode === 'soma' ? 'bg-white text-black' : 'text-white bg-black/40'}`}>Soma</div>
+             <div className={`absolute top-[20%] right-[30%] text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded pointer-events-none transition-colors ${activeNode === 'axon' ? 'bg-blue-300 text-black' : 'text-white/50 bg-black/40'}`}>Axon</div>
+             <div className={`absolute bottom-[20%] right-[5%] text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded pointer-events-none transition-colors ${activeNode === 'synapse' ? 'bg-amber-500 text-black' : 'text-amber-500 bg-black/40'}`}>Synapse</div>
            </div>
-           <div className="mt-4 text-xs font-mono text-gray-500 tracking-widest uppercase animate-pulse">Hover diagram elements to explore</div>
+           <div className="mt-4 text-xs font-mono text-gray-500 tracking-widest uppercase animate-pulse">Click diagram elements to explore</div>
       </div>
       <div className="w-full lg:w-1/2 flex flex-col justify-center min-h-[250px]">
         <AnimatePresence mode="wait">
@@ -127,31 +109,10 @@ function NeuronDiagram() {
   );
 }
 
-function IcebergDiagram() {
+function IcebergDiagram({ content }: { content: DiagramContent }) {
   const [activeNode, setActiveNode] = useState<string>('ego');
 
-  const nodes = {
-    ego: {
-      title: "Ego (Conscious)",
-      desc: "The small visible tip navigating the external world. It operates on the 'Reality Principle,' desperately trying to keep balance.",
-      textColor: "text-white",
-      borderColor: "border-white/50"
-    },
-    superego: {
-      title: "Superego (Preconscious)",
-      desc: "Lurking just below the surface. The internalized societal rules—a rigid, irrational enforcer of morality, demanding purity.",
-      textColor: "text-blue-400",
-      borderColor: "border-blue-400"
-    },
-    id: {
-      title: "Id (Deep Unconscious)",
-      desc: "The massive, hidden foundation. Blind, animalistic drives operating on the 'Pleasure Principle,' seeking immediate gratification.",
-      textColor: "text-amber-500",
-      borderColor: "border-amber-500"
-    }
-  };
-
-  const activeContent = nodes[activeNode as keyof typeof nodes];
+  const activeContent = content[activeNode];
 
   return (
     <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 h-full items-center">
@@ -189,16 +150,16 @@ function IcebergDiagram() {
                </defs>
 
                {/* Hitboxes */}
-               <path d="M100,50 L300,50 L300,160 L100,160 Z" fill="transparent" className="cursor-pointer" onMouseEnter={() => setActiveNode('ego')} />
-               <path d="M0,160 L400,160 L400,240 L0,240 Z" fill="transparent" className="cursor-pointer" onMouseEnter={() => setActiveNode('superego')} />
-               <path d="M0,240 L400,240 L400,400 L0,400 Z" fill="transparent" className="cursor-pointer" onMouseEnter={() => setActiveNode('id')} />
+               <path d="M100,50 L300,50 L300,160 L100,160 Z" fill="transparent" className="cursor-pointer" onClick={() => setActiveNode('ego')} />
+               <path d="M0,160 L400,160 L400,240 L0,240 Z" fill="transparent" className="cursor-pointer" onClick={() => setActiveNode('superego')} />
+               <path d="M0,240 L400,240 L400,400 L0,400 Z" fill="transparent" className="cursor-pointer" onClick={() => setActiveNode('id')} />
              </svg>
              
-             <div className="absolute top-[20%] left-1/2 -translate-x-1/2 text-[10px] font-mono text-slate-800 font-bold uppercase tracking-widest bg-white/80 px-2 py-1 rounded pointer-events-none">Ego</div>
-             <div className="absolute top-[48%] left-1/2 -translate-x-1/2 text-[10px] font-mono text-blue-300 uppercase tracking-widest bg-black/60 px-2 py-1 rounded pointer-events-none border border-blue-500/30">Superego</div>
-             <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 text-[10px] font-mono text-amber-500 uppercase tracking-widest bg-black/60 px-2 py-1 rounded pointer-events-none border border-amber-500/30">Id</div>
+             <div className={`absolute top-[20%] left-1/2 -translate-x-1/2 text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-1 rounded pointer-events-none transition-colors ${activeNode === 'ego' ? 'bg-slate-800 text-white' : 'text-slate-800 bg-white/80'}`}>Ego</div>
+             <div className={`absolute top-[48%] left-1/2 -translate-x-1/2 text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded pointer-events-none border transition-colors ${activeNode === 'superego' ? 'bg-blue-400 text-black border-blue-400' : 'text-blue-300 bg-black/60 border-blue-500/30'}`}>Superego</div>
+             <div className={`absolute bottom-[20%] left-1/2 -translate-x-1/2 text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded pointer-events-none border transition-colors ${activeNode === 'id' ? 'bg-amber-500 text-black border-amber-500' : 'text-amber-500 bg-black/60 border-amber-500/30'}`}>Id</div>
            </div>
-           <div className="mt-4 text-xs font-mono text-gray-500 tracking-widest uppercase animate-pulse">Hover diagram regions to explore</div>
+           <div className="mt-4 text-xs font-mono text-gray-500 tracking-widest uppercase animate-pulse">Click diagram regions to explore</div>
       </div>
       <div className="w-full lg:w-1/2 flex flex-col justify-center min-h-[250px]">
         <AnimatePresence mode="wait">
@@ -223,14 +184,60 @@ const diagrams = [
     title: 'The Neural Machinery',
     subtitle: 'The fundamental unit of thought',
     icon: <Share2 size={18} />,
-    Content: NeuronDiagram
+    Content: NeuronDiagram,
+    data: {
+      dendrite: {
+        title: "Dendrites (Input)",
+        desc: "Tree-like 'tentacles' extending from the cell body that receive neurotransmitters from neighboring neurons. They act as the primary antennas for electrical signaling.",
+        textColor: "text-blue-400",
+        borderColor: "border-blue-400"
+      },
+      soma: {
+        title: "Soma (Cell Body)",
+        desc: "The central engine. It acts as a calculator, arithmetically combining incoming excitatory (+) and inhibitory (-) signals.",
+        textColor: "text-white",
+        borderColor: "border-white/50"
+      },
+      axon: {
+        title: "Axon (Output)",
+        desc: "A wire-like extension that transmits the all-or-nothing electrical signal. Often coated in myelin sheath for insulation and speed.",
+        textColor: "text-blue-200",
+        borderColor: "border-blue-200"
+      },
+      synapse: {
+        title: "The Synaptic Cleft",
+        desc: "The microscopic gap where electrical signals convert into chemical messages to bridge the void to the next cell. This is where psychopharmacological drugs operate.",
+        textColor: "text-amber-500",
+        borderColor: "border-amber-500"
+      }
+    }
   },
   {
     id: 'iceberg',
     title: 'The Freudian Iceberg',
     subtitle: 'The topography of the mind',
     icon: <Layers size={18} />,
-    Content: IcebergDiagram
+    Content: IcebergDiagram,
+    data: {
+      ego: {
+        title: "Ego (Conscious)",
+        desc: "The small visible tip navigating the external world. It operates on the 'Reality Principle,' desperately trying to keep balance.",
+        textColor: "text-white",
+        borderColor: "border-white/50"
+      },
+      superego: {
+        title: "Superego (Preconscious)",
+        desc: "Lurking just below the surface. The internalized societal rules—a rigid, irrational enforcer of morality, demanding purity.",
+        textColor: "text-blue-400",
+        borderColor: "border-blue-400"
+      },
+      id: {
+        title: "Id (Deep Unconscious)",
+        desc: "The massive, hidden foundation. Blind, animalistic drives operating on the 'Pleasure Principle,' seeking immediate gratification.",
+        textColor: "text-amber-500",
+        borderColor: "border-amber-500"
+      }
+    }
   }
 ];
 
@@ -253,7 +260,8 @@ export function DiagramViewer({ isOpen, onClose }: { isOpen: boolean, onClose: (
     };
   }, [isOpen, onClose]);
 
-  const ActiveContentComponent = diagrams[activeTab].Content;
+  const activeDiagram = diagrams[activeTab];
+  const ActiveContentComponent = activeDiagram.Content;
 
   return (
     <AnimatePresence>
@@ -304,7 +312,7 @@ export function DiagramViewer({ isOpen, onClose }: { isOpen: boolean, onClose: (
                        <h3 className="text-4xl md:text-5xl font-display italic text-white mb-2">{diagrams[activeTab].title}</h3>
                        <p className="text-blue-400 font-mono text-sm tracking-widest uppercase">{diagrams[activeTab].subtitle}</p>
                     </div>
-                    <ActiveContentComponent />
+                    <ActiveContentComponent content={activeDiagram.data} />
                   </motion.div>
                 </AnimatePresence>
               </div>

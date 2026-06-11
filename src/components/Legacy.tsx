@@ -1,5 +1,6 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { SocraticPrimer } from './SocraticPrimer';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -15,44 +16,61 @@ const itemVariants = {
 };
 
 export function Legacy() {
+  const [showTechnical, setShowTechnical] = useState(false);
+
   return (
-    <section id="legacy" className="py-32 bg-transparent text-white border-t border-white/10 relative z-10 flex items-center">
-      <div className="max-w-4xl mx-auto px-6 text-center">
+    <section id="legacy" className="py-32 bg-transparent text-white border-t border-white/10 relative z-10 flex flex-col justify-center min-h-screen">
+      <div className="max-w-4xl mx-auto px-6 text-center w-full">
         
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <motion.h2 variants={itemVariants} className="font-display text-5xl md:text-7xl italic leading-tight theatrical-shadow mb-16 text-white">
-            The <span className="text-blue-400">Dual</span> Legacy
-          </motion.h2>
-          
-          <motion.div variants={containerVariants} className="grid md:grid-cols-2 gap-12 text-left mb-16">
-            <motion.div variants={itemVariants} className="p-8 glass rounded-3xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/20 rounded-full blur-[50px] -mt-10 -mr-10"></div>
-              <h3 className="font-display italic text-3xl mb-4 text-amber-500 border-b border-white/10 pb-4">Victim of His Own Success</h3>
-              <p className="text-gray-400 font-light leading-relaxed">
-                Freud reshaped how humanity views itself. Concepts that once felt like radical heresy—defense mechanisms, unconscious motivation—have transitioned from theory to common sense. We use his vocabulary without even realizing we are citing a 19th-century Viennese doctor.
-              </p>
+        <SocraticPrimer 
+          question="Is it possible for an idea to be completely unscientific, yet entirely true?"
+          intuition="Strict science demands predictability and falsifiability. Freud offered neither. You can't put the 'Id' in a test tube. Yet, anyone who has ever sabotaged a perfectly good relationship out of nowhere intuitively knows that invisible, irrational forces act upon them. Sometimes the poetry of the mind is more accurate than the math."
+          onComplete={() => setShowTechnical(true)}
+        />
+
+        <AnimatePresence>
+          {showTechnical && (
+             <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+             >
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+              >
+                <motion.h2 variants={itemVariants} className="font-display text-5xl md:text-7xl italic leading-tight theatrical-shadow mb-16 text-white pt-12">
+                  The <span className="text-blue-400">Dual</span> Legacy
+                </motion.h2>
+                
+                <motion.div variants={containerVariants} className="grid md:grid-cols-2 gap-12 text-left mb-16">
+                  <motion.div variants={itemVariants} className="p-8 glass rounded-3xl relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/20 rounded-full blur-[50px] -mt-10 -mr-10"></div>
+                    <h3 className="font-display italic text-3xl mb-4 text-amber-500 border-b border-white/10 pb-4">Victim of His Own Success</h3>
+                    <p className="text-gray-400 font-light leading-relaxed">
+                      Freud reshaped how humanity views itself. Concepts that once felt like radical heresy—defense mechanisms, unconscious motivation—have transitioned from theory to common sense. We use his vocabulary without even realizing we are citing a 19th-century Viennese doctor.
+                    </p>
+                  </motion.div>
+                  <motion.div variants={itemVariants} className="p-8 glass rounded-3xl relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-[50px] -mt-10 -mr-10"></div>
+                    <h3 className="font-display italic text-3xl mb-4 border-b border-white/10 pb-4 text-blue-400">The Scientific Critique</h3>
+                    <p className="text-gray-400 font-light leading-relaxed">
+                      Yet, modern science often rejects him. Karl Popper critiqued psychoanalysis for being "unfalsifiable"—so flexible it could explain any behavior in retrospect. The Einstein snub remains legendary: he dismissed Freud as "just a psychologist" untouched by true scientific rigor.
+                    </p>
+                  </motion.div>
+                </motion.div>
+                
+                <motion.div variants={itemVariants} className="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent w-full my-16" />
+                
+                <motion.p variants={itemVariants} className="text-xl md:text-3xl font-light text-gray-300 max-w-3xl mx-auto leading-relaxed border-l-4 border-amber-500 pl-8 text-left italic">
+                  "We are biological circuitry firing chemical signals across synapses, haunted by invisible motives and desires we cannot explicitly name."
+                </motion.p>
+                
+              </motion.div>
             </motion.div>
-            <motion.div variants={itemVariants} className="p-8 glass rounded-3xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-[50px] -mt-10 -mr-10"></div>
-              <h3 className="font-display italic text-3xl mb-4 border-b border-white/10 pb-4 text-blue-400">The Scientific Critique</h3>
-              <p className="text-gray-400 font-light leading-relaxed">
-                Yet, modern science often rejects him. Karl Popper critiqued psychoanalysis for being "unfalsifiable"—so flexible it could explain any behavior in retrospect. The Einstein snub remains legendary: he dismissed Freud as "just a psychologist" untouched by true scientific rigor.
-              </p>
-            </motion.div>
-          </motion.div>
-          
-          <motion.div variants={itemVariants} className="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent w-full my-16" />
-          
-          <motion.p variants={itemVariants} className="text-xl md:text-3xl font-light text-gray-300 max-w-3xl mx-auto leading-relaxed border-l-4 border-amber-500 pl-8 text-left italic">
-            "We are biological circuitry firing chemical signals across synapses, haunted by invisible motives and desires we cannot explicitly name."
-          </motion.p>
-          
-        </motion.div>
+          )}
+        </AnimatePresence>
         
       </div>
     </section>
