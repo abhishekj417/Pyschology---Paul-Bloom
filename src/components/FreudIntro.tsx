@@ -16,17 +16,46 @@ const itemVariants = {
 };
 
 export function FreudIntro() {
+  const [step, setStep] = useState(0);
   const [showTechnical, setShowTechnical] = useState(false);
+
+  const primers = [
+    {
+      question: "Have you ever vividly remembered 'reasons' for a decision, only to realize later your logic was totally made up to justify a gut feeling?",
+      intuition: "Think about walking into a room and instantly disliking someone before they even speak. You didn't consciously think through their micro-expressions or body language. Another part of your brain did the math in the shadows, and just handed 'you' the final feeling. You then invent reasons to justify an operation you were completely blind to."
+    },
+    {
+      question: "When you have a nightmare that terrifies you, who wrote the script?",
+      intuition: "You didn't consciously plan the nightmare. Your own brain generated a story specifically designed to surprise and scare you. If 'you' are in control of your mind, how can one part of your mind hide the script from another part to keep the suspense?"
+    }
+  ];
 
   return (
     <section id="freud" className="min-h-screen flex flex-col justify-center py-24 bg-transparent text-white relative z-10">
       <div className="max-w-5xl mx-auto px-6 w-full">
         
-        <SocraticPrimer 
-          question="Have you ever vividly remembered 'reasons' for a decision, only to realize later your logic was totally made up to justify a gut feeling?"
-          intuition="Think about walking into a room and instantly disliking someone before they even speak. You didn't consciously think through their micro-expressions or body language. Another part of your brain did the math in the shadows, and just handed 'you' the final feeling. You then invent reasons to justify an operation you were completely blind to."
-          onComplete={() => setShowTechnical(true)}
-        />
+        {primers.map((p, i) => (
+          i <= step && (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <SocraticPrimer 
+                question={p.question}
+                intuition={p.intuition}
+                onComplete={() => {
+                  if (i === primers.length - 1) {
+                    setShowTechnical(true);
+                  } else if (i === step) {
+                    setStep(step + 1);
+                  }
+                }}
+              />
+            </motion.div>
+          )
+        ))}
 
         <AnimatePresence>
           {showTechnical && (

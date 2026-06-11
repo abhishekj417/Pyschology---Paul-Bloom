@@ -17,16 +17,45 @@ const itemVariants = {
 };
 
 export function BrainMachinery() {
+  const [step, setStep] = useState(0);
   const [showTechnical, setShowTechnical] = useState(false);
+
+  const primers = [
+    {
+      question: "Imagine you accidentally touch a hot stove. Where exactly do you feel the pain? Is it in your hand... or in your head?",
+      intuition: "Intuitively, it feels like the pain is in your hand. But if you were given an anesthetic block that cuts off the nerve signals to your brain, your hand would still be burning, yet you would feel absolutely nothing. The entire experience of pain, along with color, sound, and thought, is constructed entirely in the dark, silent theater of your skull."
+    },
+    {
+      question: "If you take a single gear from a clock, it doesn't know what time it is. Does a single brain cell know who you are?",
+      intuition: "No single neuron can think, much like no single drop of water can make a wave. The 'mind' is not a physical object, but a pattern of interaction between 86 billion mindless cells. You are not the cells—you are the pattern in which they connect."
+    }
+  ];
 
   return (
     <section id="machinery" className="min-h-screen py-24 relative z-10 bg-transparent flex flex-col justify-center">
       <div className="max-w-6xl mx-auto px-6 w-full">
-        <SocraticPrimer 
-          question="Imagine you accidentally touch a hot stove. Where exactly do you feel the pain? Is it in your hand... or in your head?"
-          intuition="Intuitively, it feels like the pain is in your hand. But if you were given an anesthetic block that cuts off the nerve signals to your brain, your hand would still be burning, yet you would feel absolutely nothing. The entire experience of pain, along with color, sound, and thought, is constructed entirely in the dark, silent theater of your skull."
-          onComplete={() => setShowTechnical(true)}
-        />
+        {primers.map((p, i) => (
+          i <= step && (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <SocraticPrimer 
+                question={p.question}
+                intuition={p.intuition}
+                onComplete={() => {
+                  if (i === primers.length - 1) {
+                    setShowTechnical(true);
+                  } else if (i === step) {
+                    setStep(step + 1);
+                  }
+                }}
+              />
+            </motion.div>
+          )
+        ))}
         
         <AnimatePresence>
           {showTechnical && (

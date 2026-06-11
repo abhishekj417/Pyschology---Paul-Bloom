@@ -16,17 +16,46 @@ const itemVariants = {
 };
 
 export function Legacy() {
+  const [step, setStep] = useState(0);
   const [showTechnical, setShowTechnical] = useState(false);
+
+  const primers = [
+    {
+      question: "Is it possible for an idea to be completely unscientific, yet entirely true?",
+      intuition: "Strict science demands predictability and falsifiability. Freud offered neither. You can't put the 'Id' in a test tube. Yet, anyone who has ever sabotaged a perfectly good relationship out of nowhere intuitively knows that invisible, irrational forces act upon them. Sometimes the poetry of the mind is more accurate than the math."
+    },
+    {
+      question: "Why do we still talk about 'bottling up' our emotions, or 'venting' our anger, as if the mind is a steam engine?",
+      intuition: "Because Freud’s 'hydraulic' model of the mind—where pressure builds and must be released—feels undeniably true to the human experience. Even if neuroscience maps synapses instead of steam valves, Freud gave us the perfect vocabulary to describe what it actually feels like to be human."
+    }
+  ];
 
   return (
     <section id="legacy" className="py-32 bg-transparent text-white border-t border-white/10 relative z-10 flex flex-col justify-center min-h-screen">
       <div className="max-w-4xl mx-auto px-6 text-center w-full">
         
-        <SocraticPrimer 
-          question="Is it possible for an idea to be completely unscientific, yet entirely true?"
-          intuition="Strict science demands predictability and falsifiability. Freud offered neither. You can't put the 'Id' in a test tube. Yet, anyone who has ever sabotaged a perfectly good relationship out of nowhere intuitively knows that invisible, irrational forces act upon them. Sometimes the poetry of the mind is more accurate than the math."
-          onComplete={() => setShowTechnical(true)}
-        />
+        {primers.map((p, i) => (
+          i <= step && (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <SocraticPrimer 
+                question={p.question}
+                intuition={p.intuition}
+                onComplete={() => {
+                  if (i === primers.length - 1) {
+                    setShowTechnical(true);
+                  } else if (i === step) {
+                    setStep(step + 1);
+                  }
+                }}
+              />
+            </motion.div>
+          )
+        ))}
 
         <AnimatePresence>
           {showTechnical && (

@@ -16,17 +16,46 @@ const itemVariants = {
 };
 
 export function HardProblem() {
+  const [step, setStep] = useState(0);
   const [showTechnical, setShowTechnical] = useState(false);
+
+  const primers = [
+    {
+      question: "Imagine we build a highly advanced robot perfectly capable of pulling its hand away from a hot stove. Did the robot actually feel the heat?",
+      intuition: "We usually assume the robot just processed inputs and executed outputs, feeling nothing on the inside. But if your brain is also just a biological machine processing inputs—electrical signals—why doesn't it just process information 'in the dark'? Why is there a 'you' experiencing what it's like to be alive?"
+    },
+    {
+      question: "Can you explain the color red to someone born blind using only physics and math?",
+      intuition: "You can fully describe the wavelength of light (700 nanometers), the anatomy of the retina, and the electrical signals in the optic nerve. But none of that math explains the 'experience' of redness. Physics describes the structure, but misses the subjective 'feeling' entirely."
+    }
+  ];
 
   return (
     <section id="hard-problem" className="py-32 relative overflow-hidden bg-transparent z-10 flex flex-col items-center min-h-screen justify-center">
       <div className="max-w-4xl mx-auto px-6 text-center w-full relative z-10">
         
-        <SocraticPrimer 
-          question="Imagine we build a highly advanced robot perfectly capable of pulling its hand away from a hot stove. Did the robot actually feel the heat?"
-          intuition="We usually assume the robot just processed inputs and executed outputs, feeling nothing on the inside. But if your brain is also just a biological machine processing inputs—electrical signals—why doesn't it just process information 'in the dark'? Why is there a 'you' experiencing what it's like to be alive?"
-          onComplete={() => setShowTechnical(true)}
-        />
+        {primers.map((p, i) => (
+          i <= step && (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <SocraticPrimer 
+                question={p.question}
+                intuition={p.intuition}
+                onComplete={() => {
+                  if (i === primers.length - 1) {
+                    setShowTechnical(true);
+                  } else if (i === step) {
+                    setStep(step + 1);
+                  }
+                }}
+              />
+            </motion.div>
+          )
+        ))}
 
         <AnimatePresence>
           {showTechnical && (

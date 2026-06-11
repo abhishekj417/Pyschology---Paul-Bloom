@@ -17,17 +17,46 @@ const itemVariants = {
 };
 
 export function IcebergModel() {
+  const [step, setStep] = useState(0);
   const [showTechnical, setShowTechnical] = useState(false);
+
+  const primers = [
+    {
+      question: "Have you ever aggressively promised you'd never do something, only to do exactly that thing hours later?",
+      intuition: "We usually believe our minds are singular: an 'I' that decides what we want and then acts. But what if we are actually multiple competing agents locked in a boardroom? One agent wants the forbidden object, one wants the social approval of abstaining, and 'you' are just the stressed CEO trying to keep the company from collapsing under the tension."
+    },
+    {
+      question: "Have you ever felt an intense, irrational anger at a stranger for a minor flaw?",
+      intuition: "We often despise in others the traits we subconsciously fear in ourselves. Rather than confronting our own buried insecurities, we project them outward so we can safely attack them in someone else. The Ego uses the external world as a mirror for its inner conflicts."
+    }
+  ];
 
   return (
     <section id="iceberg" className="py-24 bg-transparent text-white relative z-10 flex flex-col items-center justify-center min-h-screen">
       <div className="max-w-6xl mx-auto px-6 w-full">
         
-        <SocraticPrimer 
-          question="Have you ever aggressively promised you'd never do something, only to do exactly that thing hours later?"
-          intuition="We usually believe our minds are singular: an 'I' that decides what we want and then acts. But what if we are actually multiple competing agents locked in a boardroom? One agent wants the forbidden object, one wants the social approval of abstaining, and 'you' are just the stressed CEO trying to keep the company from collapsing under the tension."
-          onComplete={() => setShowTechnical(true)}
-        />
+        {primers.map((p, i) => (
+          i <= step && (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <SocraticPrimer 
+                question={p.question}
+                intuition={p.intuition}
+                onComplete={() => {
+                  if (i === primers.length - 1) {
+                    setShowTechnical(true);
+                  } else if (i === step) {
+                    setStep(step + 1);
+                  }
+                }}
+              />
+            </motion.div>
+          )
+        ))}
 
         <AnimatePresence>
           {showTechnical && (
